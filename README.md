@@ -1,3 +1,23 @@
+# Deploying a Scalable ML Pipeline with FastAPI
+
+GitHub repository: https://github.com/JoeG17/Deploying-a-Scalable-ML-Pipeline-with-FastAPI
+
+This project trains a Random Forest classifier on the UCI Census Income data to predict whether a person earns more than $50K, and serves it with a FastAPI REST API. See `model_card.md` for model details and `slice_output.txt` for performance on data slices.
+
+## How to run
+
+```
+conda env create -f environment.yml
+conda activate fastapi
+python train_model.py          # trains and saves model/model.pkl and model/encoder.pkl, writes slice_output.txt
+pytest test_ml.py -v           # runs the unit tests
+flake8 .                       # lint
+uvicorn main:app --reload      # starts the API on http://127.0.0.1:8000
+python local_api.py            # in a second terminal: sends a GET and a POST to the API
+```
+
+---
+
 Working in a command line environment is recommended for ease of use with git and dvc. If on Windows, WSL1 or 2 is recommended.
 
 # Environment Set up (pip or conda)
